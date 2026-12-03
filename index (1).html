@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 영화 어드벤트 캘린더</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+:root{--ink:#e9efff;--gold:#ffd84d;--lamp:#ffe9a0;--tt:clamp(17px,3.2vw,30px);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#010104;overscroll-behavior-y:contain}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:linear-gradient(#010104,#04041a);overflow-x:hidden;overscroll-behavior-y:contain}
+.tag{position:absolute;left:8px;top:8px;z-index:30;padding:1px 8px;border-radius:999px;background:#e5484d;font:700 11px system-ui,sans-serif}
+.scr{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:calc(100% - 20px);max-width:1000px;min-height:clamp(64px,10dvh,96px);margin:0 auto;padding:6px 14px;color:#1d2c15;border:3px solid #2a2e26;border-bottom-width:2px;border-radius:6px 6px 0 0;background:linear-gradient(rgba(30,50,20,.1) 1px,transparent 1px) 0 0/3px 3px,linear-gradient(90deg,rgba(30,50,20,.1) 1px,transparent 1px) 0 0/3px 3px,radial-gradient(ellipse at 50% 40%,#b8d48c,#97b86f);box-shadow:0 -4px 26px rgba(150,205,100,.45),inset 0 0 22px rgba(25,45,15,.5)}
+#n{font:400 calc(var(--tt) - 7pt)/1.2 "Black Han Sans",sans-serif;color:#2c4220;letter-spacing:.06em}
+#t{margin:2px 0 0;font:400 calc(var(--tt) - 2pt)/1.25 "Black Han Sans","Apple SD Gothic Neo",sans-serif;text-shadow:1px 1px 0 rgba(255,255,255,.22);word-break:keep-all}
+#o{margin-top:3px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;font:600 max(8px,calc(var(--tt) - 7pt)) system-ui,sans-serif;min-height:1.4em}
+.chip{padding:1px .6em;border-radius:3px;background:#2b3a1f;color:#b8d48c;font-weight:700}
+.pop #t{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.floor{position:relative;flex:1;min-height:240px;width:calc(100% - 20px);max-width:1000px;margin:8px auto 0;overflow:hidden;border-radius:8px 8px 0 0;background:radial-gradient(ellipse at 50% 105%,rgba(255,255,255,.1),transparent 60%),#02020a}
+.bm{position:absolute;top:0;height:100%;width:36%;z-index:20;pointer-events:none;mix-blend-mode:screen;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.b1{left:-4%;background:linear-gradient(rgba(255,70,170,.5),rgba(255,70,170,.05))}
+.b2{left:32%;background:linear-gradient(rgba(255,235,170,.5),rgba(255,235,170,.06));animation-delay:-3s}
+.b3{left:66%;background:linear-gradient(rgba(60,160,255,.5),rgba(60,160,255,.05));animation-delay:-5s}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.vg{position:absolute;inset:0;z-index:21;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(0,0,0,.65))}
+.wm{position:absolute;right:10px;bottom:8px;z-index:25;font:600 12px "Apple SD Gothic Neo","Malgun Gothic",serif;color:rgba(233,239,255,.45);letter-spacing:.04em;pointer-events:none;user-select:none}
+#hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 20px;text-align:center;font:600 13px system-ui,sans-serif;opacity:.7;pointer-events:none;transition:opacity .6s}
+.pw{position:absolute;transform:translate(-50%,-50%);width:calc(var(--s)*clamp(46px,8vw,96px));padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pw:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+.pp{display:block;opacity:0;transform:translateX(var(--fx));transition:transform 1.6s cubic-bezier(.2,.75,.3,1),opacity .4s}
+.pp.in{opacity:1;transform:none}.pp.now{transition:none}
+.bd{display:block;position:relative;animation:bob .7s ease-in-out infinite alternate;animation-delay:var(--d)}.bd svg{display:block;width:100%;height:auto}
+@keyframes bob{to{transform:translateY(-4px)}}
+.deck{flex:none;display:flex;flex-wrap:wrap;gap:6px;width:100%;max-width:1000px;margin:4px auto 0;padding:8px 8px 6px;border-top:3px solid #4a5068;border-radius:14px 14px 0 0;background:linear-gradient(#2b2e3c,#13151e);user-select:none;-webkit-user-select:none}
+.mod{flex:7 1 168px;padding:5px 6px 4px;border:1px solid #343b50;border-radius:8px;background:#1a1d29}
+.mod.mini{flex:3 1 84px}
+.mh{margin-bottom:4px;font:600 10px system-ui,sans-serif;opacity:.65;text-align:center}
+.fds{display:flex;justify-content:space-between;gap:2px}
+.fd{flex:1;min-width:20px;max-width:36px;display:flex;flex-direction:column;align-items:center;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fd:focus-visible{outline:2px solid var(--gold);border-radius:4px}
+.ld{width:6px;height:6px;margin-bottom:3px;border-radius:50%;background:#3a3f55}
+.up .ld{background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.tk{position:relative;width:100%;height:86px}
+.tk::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:5px;margin-left:-2.5px;border-radius:3px;background:#05060d;box-shadow:inset 0 0 3px #000}
+.kb{position:absolute;left:50%;width:18px;height:28px;margin-left:-9px;bottom:calc(var(--v)*(100% - 28px));border-radius:3px;background:linear-gradient(#e8e8ee,#8c8f9c 50%,#5a5d6a);box-shadow:0 2px 3px #000;transition:bottom .35s cubic-bezier(.3,1.4,.5,1)}
+.kb::after{content:"";position:absolute;left:2px;right:2px;top:13px;height:2px;background:#222}
+.up .kb::after{background:var(--gold)}
+.drag .kb{transition:none}
+.lock .kb{filter:brightness(.55)}
+.fd b{margin-top:3px;font:400 11px/1 "Black Han Sans",system-ui,sans-serif;color:#aab4d4}
+.up b{color:var(--gold)}.lock b{opacity:.5}
+.wig .kb{animation:wig .3s}
+@keyframes wig{25%{transform:translateY(-5px)}75%{transform:translateY(3px)}}
+.ft{margin:0;padding:4px 0 8px;text-align:center;background:#13151e}
+.ft button{background:none;border:0;color:var(--ink);opacity:.5;font:12px system-ui,sans-serif;cursor:pointer;text-decoration:underline}
+@media(max-width:700px){
+.floor{min-height:150px;margin-top:4px}
+.pw{width:calc(var(--s)*clamp(42px,11vw,60px))}
+.scr{min-height:56px;padding:4px 10px}
+.deck{gap:4px;padding:6px 6px 3px}
+.mod{flex:1 1 calc(50% - 4px);padding:4px 4px 3px}
+.mod.mini{flex:1 1 100%;padding:3px 6px}
+.mini .mh{display:none}
+.tk{height:54px}
+.fd{min-width:0}
+.mini .fds{gap:8px}
+.mini .fd{flex-direction:row;max-width:none;gap:5px;align-items:center}
+.mini .ld{order:1;margin:0}
+.mini .fd b{order:2;margin:0;min-width:1.4em}
+.mini .tk{order:3;flex:1;width:auto;height:26px}
+.mini .tk::before{top:50%;bottom:auto;left:3px;right:3px;width:auto;height:5px;margin:-2.5px 0 0}
+.mini .kb{left:calc(var(--v)*(100% - 28px));bottom:auto;top:50%;width:28px;height:18px;margin:-9px 0 0}
+.mini .kb::after{left:13px;right:auto;top:2px;bottom:2px;width:2px;height:auto}
+.ft{padding:2px 0 6px}
+}
+@media(prefers-reduced-motion:reduce){.pp,.kb{transition:none}.bm{animation:none}.bd,.wig .kb,.pop #t{animation:none}}
+</style>
+</head>
+<body>
+<main class="floor" id="fl"><div class="bm b1"></div><div class="bm b2"></div><div class="bm b3"></div><div class="vg"></div><div id="hint">아래 페이더를 한 칸씩 올리면 한 명씩 클럽에 들어와요</div><div class="wm">@龍夢</div></main>
+<section class="scr" id="led" aria-live="polite"><div id="n"></div><h1 id="t"></h1><div id="o"></div></section>
+<section class="deck" id="deck"></section>
+<p class="ft"><button id="rs">기록 지우기</button></p>
+<script>
+const LOCK=true,K=LOCK?"mdj1":"mdjT1",$=s=>document.querySelector(s),fl=$("#fl");
+const F={1:{t:"파고",o:["넷플릭스"],u:"12/3"},2:{t:"언컷 젬스",o:["넷플릭스"]},4:{t:"다즐링 주식회사",o:["디즈니+"]},5:{t:"물랑루즈",o:["넷플릭스"],u:"12/24"},6:{t:"그린 나이트",o:["웨이브","왓챠","티빙"]},7:{t:"아비정전",o:["넷플릭스"],u:"12/20"},8:{t:"플레전트빌",o:["넷플릭스"],u:"12/10"},9:{t:"베티 블루",o:["넷플릭스"],u:"12/20"},10:{t:"메멘토",o:["넷플릭스"],u:"12/20"},11:{t:"엑스맨",o:["디즈니+","웨이브"]},12:{t:"판의 미로",o:["넷플릭스"],u:"12/20"},13:{t:"월드워 Z",o:["넷플릭스"],u:"12/25"},15:{t:"시네마 천국",o:[]},17:{t:"베를린 천사의 시",o:[]},19:{t:"슬리피 할로우",o:["웨이브(대여)"]},21:{t:"플로리다 프로젝트",o:[]},24:{t:"스타워즈 에피소드 1",o:["디즈니+"]},25:{t:"캐롤",o:["웨이브"]},27:{t:"이지 라이더",o:[]},29:{t:"사랑할 땐 누구나 최악이 된다",o:["넷플릭스","쿠팡플레이","티빙","웨이브"]},30:{t:"운디네",o:["웨이브(대여)"]},31:{t:"그랜드 부다페스트 호텔",o:["넷플릭스","디즈니+"]},3:{t:"이터널 선샤인",o:["웨이브","왓챠"]},14:{t:"가위손",o:["디즈니+"]},16:{t:"월터의 상상은 현실이 된다",o:["디즈니+"]},18:{t:"러브레터",o:["왓챠"]},20:{t:"팀 버튼의 크리스마스 악몽",o:["디즈니+"]},22:{t:"바튼 아카데미",o:["넷플릭스"]},23:{t:"러브 액츄얼리",o:["넷플릭스"]},26:{t:"작은 아씨들",o:["왓챠"]},28:{t:"어바웃 타임",o:["프라임 비디오","웨이브","왓챠"]}};
+const FIN="올 한 해 수고했어! 새해 복 많이 받고 지적 허영심 가득한 한 해 보내길 바랄게!";
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate();
+const can=n=>!LOCK||Y>2026||(Y===2026&&M===12&&D>=n);
+function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let S=load();if(!S||!Array.isArray(S.open))S={open:[]};
+const FC=["#ffffff","#fff1d0","#ffdcea","#dff4ff","#e6fadb","#f1e4ff","#ffe6d2"],ST=["#ffd84d","#ff5fa2","#37d5ff","#ff6a4d","#7be04a","#a56bff","#ff9f1c"],SH=["#e8453c","#2f80ed","#f2c94c","#27ae60","#9b51e0","#f2994a","#eb5fa8","#2dd4bf","#f5f5f5"],AC=["#ff5fa2","#37d5ff","#ffd84d","#7be04a","#a56bff","#ff6a4d"],OL="#2b2a33";
+const rn=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)},pk=(a,i,k)=>a[Math.floor(rn(i,k)*a.length)];
+function star(cx,cy,r,rot,fill,w){const p=[];for(let k=0;k<10;k++){const a=(k*36-90+rot)*Math.PI/180,q=k%2?r*.48:r;p.push((cx+q*Math.cos(a)).toFixed(1)+","+(cy+q*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(" ")}" fill="${fill}" stroke="${OL}" stroke-width="${w||3.2}" stroke-linejoin="round"/>`}
+function fig(n){
+const i=n-1,fc=pk(FC,i,1),s1=ST[i*3%7],s2=rn(i,11)>.5?s1:ST[(i*3+2)%7],sh=pk(SH,i,2),ac=pk(AC,i,3),m=Math.floor(rn(i,4)*5),a=Math.floor(rn(i,5)*6),o=OL;
+let s='<span class="bd"><svg viewBox="0 0 100 128">';
+if(i%7===3)s+=`<path d="M84 118L94 66" stroke="${o}" stroke-width="13" stroke-linecap="round"/><path d="M84 118L94 66" stroke="${sh}" stroke-width="8" stroke-linecap="round"/><circle cx="94" cy="60" r="7" fill="${fc}" stroke="${o}" stroke-width="3"/>`;
+s+=`<path d="M8 128C8 98 26 83 50 83S92 98 92 128z" fill="${sh}" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><g transform="translate(10 12) scale(.8)">`;
+if(a===2)s+=`<rect x="8" y="38" width="13" height="26" rx="6" fill="${ac}" stroke="${o}" stroke-width="3.5"/><rect x="85" y="38" width="13" height="26" rx="6" fill="${ac}" stroke="${o}" stroke-width="3.5"/>`;
+s+=`<path d="M18 40C18 20 38 10 56 10C76 10 88 24 88 44C88 70 80 88 52 90C28 90 16 74 18 40z" fill="${fc}" stroke="${o}" stroke-width="5" stroke-linejoin="round"/>`;
+if(a===0)s+=`<path d="M46 12Q50 -4 58 10M56 11Q64 0 68 12" stroke="${o}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+if(a===1)s+=`<path d="M22 30C22 4 84 4 84 30z" fill="${ac}" stroke="${o}" stroke-width="4.5" stroke-linejoin="round"/><rect x="20" y="26" width="66" height="10" rx="4" fill="#fff" stroke="${o}" stroke-width="3.5"/><circle cx="53" cy="5" r="7" fill="${ac}" stroke="${o}" stroke-width="3.5"/>`;
+if(a===2)s+=`<path d="M20 44C14 6 92 4 86 44" stroke="${o}" stroke-width="7" fill="none"/><path d="M20 44C14 6 92 4 86 44" stroke="${ac}" stroke-width="3" fill="none"/>`;
+if(a===3)s+=`<path d="M20 32C20 4 86 4 86 32z" fill="${ac}" stroke="${o}" stroke-width="4.5" stroke-linejoin="round"/><path d="M62 30Q96 28 102 40Q80 40 62 36z" fill="${ac}" stroke="${o}" stroke-width="4" stroke-linejoin="round"/>`;
+if(a===4)s+=`<path d="M36 14L18 0L20 24zM36 14L54 -2L50 22z" fill="${ac}" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="36" cy="14" r="5" fill="${ac}" stroke="${o}" stroke-width="3"/>`;
+if(a===5)s+=`<path d="M40 16L58 -12L74 16z" fill="${ac}" stroke="${o}" stroke-width="4" stroke-linejoin="round"/><circle cx="58" cy="-12" r="5" fill="${s2}" stroke="${o}" stroke-width="3"/><circle cx="55" cy="6" r="2.5" fill="#fff"/><circle cx="64" cy="10" r="2.5" fill="#fff"/>`;
+s+=star(36,44,15+rn(i,6)*4,-25+rn(i,8)*50,s1)+star(67,46,13+rn(i,7)*4,-25+rn(i,9)*50,s2);
+if(rn(i,10)>.4)s+=`<circle cx="25" cy="64" r="6" fill="#ff7aa8" opacity=".5"/><circle cx="80" cy="62" r="6" fill="#ff7aa8" opacity=".5"/>`;
+if(m===0)s+=`<path d="M32 62Q50 66 70 60Q68 80 50 80Q34 80 32 62z" fill="#fff" stroke="${o}" stroke-width="4" stroke-linejoin="round"/>`;
+if(m===1)s+=`<path d="M30 60Q50 92 74 60z" fill="#fff" stroke="${o}" stroke-width="4" stroke-linejoin="round"/><path d="M42 62L44 77M60 62L58 77" stroke="${o}" stroke-width="2.5"/>`;
+if(m===2)s+=`<ellipse cx="52" cy="70" rx="8" ry="10" fill="#7a2f45" stroke="${o}" stroke-width="4"/>`;
+if(m===3)s+=`<path d="M52 74Q52 90 63 85Q67 75 61 71z" fill="#ff6b8a" stroke="${o}" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 62Q52 80 72 60" stroke="${o}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+if(m===4)s+=`<path d="M34 68Q52 78 72 58" stroke="${o}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+s+='</g>';
+if(i%3)s+=star(12,28,6,10,ST[(i*3+4)%7],2)+star(89,36,5,-10,ST[(i*3+5)%7],2);
+return s+'</svg></span>'}
+function oc(n){return n.startsWith("넷플")?"#e50914":n.startsWith("웨이브")?"#1351f9":n.startsWith("왓챠")?"#ff0558":n.startsWith("티빙")?"#ff153c":n.startsWith("디즈니")?"#113ccf":n.startsWith("쿠팡")?"#0a8fd6":"#555"}
+function led(n,t,otts,note){
+$("#n").textContent=n;$("#t").textContent=t;const o=$("#o");o.textContent="";
+(otts||[]).forEach(x=>{const c=document.createElement("span");c.className="chip";c.textContent=x;o.append(c)});
+if(note){const s=document.createElement("span");s.textContent=note;o.append(s)}
+const l=$("#led");l.classList.remove("pop");void l.offsetWidth;l.classList.add("pop")}
+function todayNote(){if(!LOCK)return"테스트 버전 · 모든 날짜를 올려볼 수 있어요";if(Y<2026||(Y===2026&&M<12))return"12월 1일부터 하루에 한 칸씩 올릴 수 있어요";if(Y>2026||D>=31)return"31칸 전부 올릴 수 있어요";return"오늘(12/"+D+")까지 1~"+D+"번 페이더를 올릴 수 있어요"}
+function idle(){led("2026 DECEMBER","12월 영화 어드벤트 캘린더",null,todayNote())}
+let ft=0;
+function show(n){const f=F[n];led("DAY "+n,f.t,f.o,f.u?f.u+" 종료 예정":"");if(n===31){clearTimeout(ft);ft=setTimeout(()=>led("🎉 2026 → 2027",FIN,null,""),3000)}}
+const R=[8,8,8,7],SL=[];R.forEach((L,r)=>{for(let c=0;c<L;c++)SL.push({x:(c+.5)/L*100+(r%2?2:-2),y:24+r*19,s:.6+r*.15,z:r})});
+function hint(){$("#hint").style.opacity=fl.querySelector(".pw")?0:.7}
+function addP(n,instant){
+if($("#p"+n))return;
+const sl=SL[n*13%31],w=document.createElement("button"),pp=document.createElement("span");
+w.id="p"+n;w.className="pw";w.style.cssText=`left:${sl.x}%;top:${sl.y}%;--s:${sl.s};z-index:${sl.z}`;w.setAttribute("aria-label",n+"일 영화 다시 보기");
+pp.className="pp";pp.style.setProperty("--fx",(sl.x<50?-1:1)*(60+Math.random()*30)+"vw");pp.style.setProperty("--d",(-Math.random()).toFixed(2)+"s");pp.innerHTML=fig(n);
+w.append(pp);w.onclick=()=>show(n);fl.append(w);
+if(instant)pp.classList.add("in","now");else requestAnimationFrame(()=>requestAnimationFrame(()=>pp.classList.add("in")));
+hint()}
+function wig(d){d.classList.remove("wig");void d.offsetWidth;d.classList.add("wig")}
+function chk(n,d){
+if(S.open.includes(n)){show(n);return 0}
+if(!can(n)){wig(d);led("DAY "+n,"12월 "+n+"일에 올릴 수 있어요",null,"그날이 되면 페이더를 올려요");return 0}
+if(!F[n]){wig(d);led("DAY "+n,"아직 영화가 정해지지 않았어요",null,"곧 채워질 예정이에요");return 0}
+return 1}
+function commit(n){const d=$("#f"+n);S.open.push(n);save();d.style.setProperty("--v",1);d.classList.add("up");addP(n);show(n)}
+let dr=null;
+function mk(n,parent){
+const d=document.createElement("div");d.className="fd";d.id="f"+n;d.tabIndex=0;d.setAttribute("aria-label",n+"일 페이더");
+d.innerHTML='<i class="ld"></i><div class="tk"><div class="kb"></div></div><b>'+n+'</b>';d.style.setProperty("--v",0);
+d.classList.toggle("lock",!can(n));
+d.onpointerdown=e=>{if(!chk(n,d))return;const z=matchMedia("(max-width:700px)").matches&&n>=29,tk=d.querySelector(".tk");dr={n:n,x:e.clientX,y:e.clientY,z:z,h:(z?tk.clientWidth:tk.clientHeight)-28,m:0};d.setPointerCapture(e.pointerId);d.classList.add("drag")};
+d.onpointermove=e=>{if(!dr||dr.n!==n)return;const dy=dr.z?e.clientX-dr.x:dr.y-e.clientY;dr.m=Math.max(dr.m,Math.abs(dy));d.style.setProperty("--v",Math.max(0,Math.min(1,dy/dr.h)))};
+d.onpointerup=d.onpointercancel=()=>{if(!dr||dr.n!==n)return;const v=+d.style.getPropertyValue("--v"),tap=dr.m<8;dr=null;d.classList.remove("drag");if(tap||v>.5)commit(n);else d.style.setProperty("--v",0)};
+d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "||e.key==="ArrowUp"){e.preventDefault();if(chk(n,d))commit(n)}};
+parent.append(d)}
+[[1,7],[8,14],[15,21],[22,28],[29,31]].forEach((g,i)=>{
+const m=document.createElement("div");m.className="mod"+(g[1]-g[0]<4?" mini":"");
+m.innerHTML='<div class="mh">'+(i<4?(i+1)+"주차":"연말")+" · "+g[0]+"–"+g[1]+'</div><div class="fds"></div>';
+const fs=m.querySelector(".fds");for(let n=g[0];n<=g[1];n++)mk(n,fs);$("#deck").append(m)});
+S.open.forEach(n=>{if(F[n]){const d=$("#f"+n);d.style.setProperty("--v",1);d.classList.add("up");addP(n,true)}});
+idle();
+let arm=0;
+$("#rs").onclick=()=>{const r=$("#rs");
+if(!arm){arm=1;r.textContent="한 번 더 누르면 지워져요";setTimeout(()=>{arm=0;r.textContent="기록 지우기"},2500)}
+else{arm=0;r.textContent="기록 지우기";clearTimeout(ft);S={open:[]};save();document.querySelectorAll(".pw").forEach(x=>x.remove());document.querySelectorAll(".fd").forEach(d=>{d.style.setProperty("--v",0);d.classList.remove("up")});hint();idle()}};
+</script>
+</body>
+</html>
